@@ -430,8 +430,8 @@
                         무한 웨이브와 강화 듀얼 보스를 격파하고 글로벌 1위를 차지하세요. 실시간 라이벌 추월 시스템 활성화!
                     </p>
                     <div class="flex items-center justify-between text-[11px] pt-2.5 border-t border-slate-700/60">
-                        <span class="text-slate-300 flex items-center gap-1 truncate pr-2">👑 1위: <strong id="endlessTopName" class="text-amber-300 truncate">VEX_PRIME</strong></span>
-                        <span id="endlessTopScore" class="font-display font-bold text-amber-300 shrink-0">42,800점</span>
+                        <span class="text-slate-300 flex items-center gap-1 truncate pr-2">👑 1위: <strong id="endlessTopName" class="text-amber-300 truncate">기록 없음</strong></span>
+                        <span id="endlessTopScore" class="font-display font-bold text-amber-300 shrink-0">-</span>
                     </div>
                 </div>
 
@@ -445,8 +445,8 @@
                         모든 플레이어가 <strong>동일한 시드(적·카드)</strong>로 승부하는 24시간 공정 랭킹전! 순수 실력을 증명하세요.
                     </p>
                     <div class="flex items-center justify-between text-[11px] pt-2.5 border-t border-slate-700/60">
-                        <span class="text-slate-300 flex items-center gap-1 truncate pr-2">👑 오늘 1위: <strong id="dailyTopName" class="text-amber-300 truncate">BLITZ_ACE</strong></span>
-                        <span id="dailyTopScore" class="font-display font-bold text-amber-300 shrink-0">36,400점</span>
+                        <span class="text-slate-300 flex items-center gap-1 truncate pr-2">👑 오늘 1위: <strong id="dailyTopName" class="text-amber-300 truncate">기록 없음</strong></span>
+                        <span id="dailyTopScore" class="font-display font-bold text-amber-300 shrink-0">-</span>
                     </div>
                 </div>
             </div>
@@ -487,7 +487,7 @@
                 <span class="px-2.5 py-0.5 rounded-full bg-rose-500/20 border border-rose-400/50 font-display font-bold text-[10px] text-rose-300 shrink-0 tracking-wider">LIVE FEED</span>
                 <div class="ticker-wrap flex-1 text-[11px] text-slate-300">
                     <div id="liveFeedInner" class="ticker-inner">
-                        <span>🏆 현재 Endless 1위: VEX_PRIME [BOT] (42,800점)</span>
+                        <span>🏆 실시간 실제 플레이어 랭킹전이 진행 중입니다!</span>
                         <span class="text-cyan-400">•</span>
                         <span>🔥 오늘의 Daily Blitz 동일 시드 랭킹전이 진행 중입니다!</span>
                         <span class="text-cyan-400">•</span>
@@ -547,7 +547,7 @@
                 </div>
 
                 <!-- Center: Desktop Boss HP Bar -->
-                <div id="hudBossBarWrap" class="hidden-layer md:flex flex-col flex-1 max-w-md mx-2 glass-panel rounded-2xl px-4 py-2 border border-rose-500/60">
+                <div id="hudBossBarWrap" class="hidden-layer hidden md:flex flex-col flex-1 max-w-md mx-2 glass-panel rounded-2xl px-4 py-2 border border-rose-500/60">
                     <div class="flex items-center justify-between text-[11px] font-display font-black mb-1">
                         <span id="hudBossName" class="text-rose-300 tracking-wider truncate pr-2">BOSS</span>
                         <span id="hudBossHpPct" class="text-white">100%</span>
@@ -602,24 +602,24 @@
             <span id="rankUpText" class="font-display font-black text-xs sm:text-sm text-slate-950 whitespace-nowrap">RANK UP!</span>
         </div>
 
-        <div id="bossWarnBanner" class="hidden-layer fixed top-36 left-1/2 -translate-x-1/2 z-30 pointer-events-none px-5 py-2 rounded-full bg-gradient-to-r from-rose-600/92 to-fuchsia-600/92 border border-rose-200/70 shadow-[0_0_32px_rgba(244,63,94,0.75)]">
+        <div id="bossWarnBanner" class="hidden-layer fixed top-36 left-1/2 -translate-x-1/2 z-30 pointer-events-none px-5 py-2 rounded-full bg-gradient-to-r from-rose-600/95 to-fuchsia-600/95 border border-rose-200/70 shadow-[0_0_32px_rgba(244,63,94,0.75)]">
             <span id="bossWarnText" class="font-display font-black text-xs sm:text-sm text-white tracking-wider whitespace-nowrap">WARNING</span>
         </div>
 
-        <!-- Bottom Row: Virtual Joystick + Large Status Dock (HP / XP / Dash) + Mobile Dash Button -->
-        <div class="w-full flex flex-wrap sm:flex-nowrap items-end justify-between gap-2 sm:gap-3">
+        <!-- Bottom Row: Virtual Joystick + Large Status Dock + Dash Button -->
+        <div class="w-full flex flex-wrap sm:flex-nowrap items-end justify-between gap-2.5 sm:gap-4">
             <!-- Left: Virtual Joystick -->
-            <div class="order-1 pointer-events-auto flex items-center justify-center sm:mb-1 opacity-85 hover:opacity-100 transition shrink-0">
+            <div class="order-1 pointer-events-auto flex items-center justify-center sm:mb-1 shrink-0">
                 <div id="joyBase" class="joy-base">
                     <div id="joyKnob" class="joy-knob"></div>
                 </div>
             </div>
 
-            <!-- Large Center Status Dock: HP, Gems (XP), Dash (Shield removed) -->
+            <!-- Large Center Status Dock: HP, Shield (SH), Gems (XP), Dash -->
             <div class="order-3 sm:order-2 w-full sm:flex-1 sm:max-w-[680px] mx-auto flex flex-col items-center gap-1.5 min-w-0">
                 <div class="hud-status-dock rounded-2xl px-3.5 sm:px-5 py-2.5 sm:py-3 w-full flex flex-col gap-2">
-                    <!-- HP (Large, No Shield) -->
-                    <div class="flex flex-col gap-1">
+                    <!-- HP & Energy Shield -->
+                    <div class="flex flex-col gap-1.5">
                         <div class="flex items-center gap-2 sm:gap-2.5">
                             <span class="font-display font-black text-xs sm:text-sm text-rose-300 tracking-wider shrink-0 flex items-center justify-between w-[46px] sm:w-[52px]">
                                 <span class="text-sm sm:text-base leading-none">❤</span>
@@ -628,6 +628,16 @@
                             <div id="hudHpTrack" class="relative flex-1 h-5 sm:h-6 bg-slate-950/90 rounded-full overflow-hidden border border-rose-500/55">
                                 <div id="hudHpBar" class="hud-bar-shine h-full bg-gradient-to-r from-rose-600 via-rose-500 to-pink-400 rounded-full transition-all duration-100" style="width: 100%;"></div>
                                 <span id="hudHpText" class="absolute inset-0 flex items-center justify-center font-display font-black text-[11px] sm:text-xs text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.95)] tracking-wide">100 / 100</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 sm:gap-2.5">
+                            <span class="font-display font-black text-[11px] sm:text-xs text-sky-300 tracking-wider shrink-0 flex items-center justify-between w-[46px] sm:w-[52px]">
+                                <span class="text-xs sm:text-sm leading-none">🛡</span>
+                                <span>SH</span>
+                            </span>
+                            <div id="hudShieldTrack" class="relative flex-1 h-3.5 sm:h-4 bg-slate-950/90 rounded-full overflow-hidden border border-sky-400/55">
+                                <div id="hudShieldBar" class="hud-bar-shine h-full bg-gradient-to-r from-sky-500 via-cyan-400 to-blue-300 rounded-full transition-all duration-100" style="width: 100%;"></div>
+                                <span id="hudShieldText" class="absolute inset-0 flex items-center justify-center font-display font-black text-[9px] sm:text-[10px] text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.95)] tracking-wide">40 / 40</span>
                             </div>
                         </div>
                     </div>
@@ -784,12 +794,9 @@
                 <button id="lbSpaceBounded" type="button" class="py-1.5 rounded-xl border border-slate-700 bg-slate-900/60 text-[11px] font-bold text-slate-400 cursor-pointer">▣ 공간 제한 랭킹</button>
             </div>
 
-            <!-- Real Player Filter -->
+            <!-- Real Player Count -->
             <div class="flex items-center justify-between gap-2 mb-3">
-                <div class="flex items-center gap-1.5">
-                    <button id="lbFilterAll" type="button" class="px-3 py-1 rounded-full bg-slate-200 text-slate-950 text-[10px] font-bold cursor-pointer">전체 (봇 포함)</button>
-                    <button id="lbFilterReal" type="button" class="px-3 py-1 rounded-full bg-slate-900 border border-slate-700 text-slate-300 text-[10px] font-bold cursor-pointer">실제 플레이어만</button>
-                </div>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold">실제 플레이어 전용 랭킹</span>
                 <span id="lbRealCount" class="text-[10px] font-bold text-emerald-300">실제 플레이어 0명</span>
             </div>
 
@@ -950,8 +957,8 @@
 
                 <div class="bg-slate-900/75 rounded-2xl p-3 border border-rose-700/60">
                     <div class="font-bold text-rose-300 mb-1">3. 강화 듀얼 보스(50%) · 광선 · 광역 · 돌진</div>
-                    <p>• <strong>직선 광선 (3초 주기)</strong>: 예고선 <strong>1.5초 후 4~6개의 고출력 광선</strong>을 발포합니다.</p>
-                    <p class="mt-1">• <strong>원형 광역 공격 (4초 주기)</strong>: 보스 주변에 <strong>빨간색 원형</strong>이 표시되고 <strong>1.5초 후</strong> 원 범위만큼 대폭발을 일으킵니다. (광선과 동시 공격 가능!)</p>
+                    <p>• <strong>직선 광선 (4초 주기)</strong>: 예고선 <strong>1.5초 후 4~6개의 고출력 광선</strong>을 발포합니다.</p>
+                    <p class="mt-1">• <strong>원형 광역 공격 (6초 주기)</strong>: 보스 주변에 <strong>빨간색 원형</strong>이 표시되고 <strong>1.5초 후</strong> 원 범위만큼 대폭발을 일으킵니다. (광선과 동시 공격 가능!)</p>
                     <p class="mt-1">• <strong>돌진 공격</strong>: 보스가 <strong>1.5초간 멈춘 채 붉은 돌진 경로</strong>를 표시한 뒤 고속 돌진합니다. 부딪히면 HP가 크게 줄어듭니다!</p>
                 </div>
 
@@ -969,10 +976,10 @@
                 </div>
 
                 <div class="bg-slate-900/75 rounded-2xl p-3 border border-slate-700/60">
-                    <div class="font-bold text-emerald-300 mb-1">6. 증강 카드 · 오버드라이브 피버 (노쉴드/노힐 하드코어)</div>
-                    <p>• <strong>쉴드 · 흡혈 · 체력 회복 기능이 모두 제거</strong>되어 순수 회피와 화력 승부입니다! 대신 <strong>타이탄 장갑 코어</strong>로 최대 체력 상한을 확장할 수 있습니다.</p>
+                    <div class="font-bold text-emerald-300 mb-1">6. 에너지 쉴드 · 증강 카드 · 오버드라이브 피버</div>
+                    <p>• <strong>에너지 쉴드(SH)</strong>: 피격 시 쉴드가 먼저 피해를 흡수합니다. <strong>6초간 피격되지 않으면</strong> 천천히 자동 재충전되며, <strong>쉴드 매트릭스</strong> 증강으로 최대치·충전 속도를 강화할 수 있습니다. <em>(흡혈·체력 직접 회복은 미적용)</em></p>
                     <p class="mt-1">• 처치·그레이즈·반사로 <strong>FEVER 100%</strong>를 채우면 6초간 <strong>OVERDRIVE 피버</strong>(공속·이속 상승 & 점수 ×2.0)가 발동합니다!</p>
-                    <p class="mt-1">• <strong>EMP 스톰</strong>, <strong>전술 호위 드론</strong>, <strong>절대영도 오라</strong>, <strong>슈퍼노바 리액터</strong>(30킬 폭발)를 조합해 보세요!</p>
+                    <p class="mt-1">• <strong>신규 공격 모듈</strong>: 🧪 <strong>베놈 코로전</strong>(독 중첩·폭발 전염), 🪃 <strong>플라즈마 부메랑</strong>(왕복 관통·탄막 절단), ☀️ <strong>솔라 빔 스트라이크</strong>(궤도 폭격), 🌋 <strong>네온 마그마 지뢰</strong>(용암 장판 화상), 🗡️ <strong>차원 참격</strong>(연속 검기 절단)을 조합해 보세요!</p>
                 </div>
 
                 <div class="bg-slate-900/75 rounded-2xl p-3 border border-slate-700/60">
@@ -1026,7 +1033,7 @@
         const ARENA_H = 1040;
 
         /* =========================================================
-           2. GAME DATA: SHIPS, TRAILS, AUGMENTS, BOTS
+           2. GAME DATA: SHIPS, TRAILS, AUGMENTS
         ========================================================= */
         const SHIPS = [
             {
@@ -1037,7 +1044,7 @@
                 color: '#00f5d4',
                 accent: '#38bdf8',
                 desc: '균형 잡힌 표준 인터셉터. 초보자부터 고수까지 안정적입니다.',
-                stats: { hp: 100, speed: 305, dmgMult: 1.0, fireRate: 1.0, magnet: 1.0, maxDash: 2, startAugment: null }
+                stats: { hp: 100, shield: 40, speed: 305, dmgMult: 1.0, fireRate: 1.0, magnet: 1.0, maxDash: 2, startAugment: null }
             },
             {
                 id: 'volt_fang',
@@ -1047,7 +1054,7 @@
                 color: '#38bdf8',
                 accent: '#818cf8',
                 desc: '고속 기동 기체. 시작 시 체인 라이트닝 LV.1을 기본 장착합니다.',
-                stats: { hp: 92, speed: 338, dmgMult: 1.0, fireRate: 1.12, magnet: 1.1, maxDash: 2, startAugment: 'chain_lightning' }
+                stats: { hp: 92, shield: 35, speed: 338, dmgMult: 1.0, fireRate: 1.12, magnet: 1.1, maxDash: 2, startAugment: 'chain_lightning' }
             },
             {
                 id: 'crimson_edge',
@@ -1057,7 +1064,7 @@
                 color: '#ff007f',
                 accent: '#fb7185',
                 desc: '근접 폭딜 특화. 시작 시 플라즈마 궤도검 LV.1을 기본 장착합니다.',
-                stats: { hp: 112, speed: 312, dmgMult: 1.18, fireRate: 1.05, magnet: 1.0, maxDash: 3, startAugment: 'orbitals' }
+                stats: { hp: 112, shield: 45, speed: 312, dmgMult: 1.18, fireRate: 1.05, magnet: 1.0, maxDash: 3, startAugment: 'orbitals' }
             },
             {
                 id: 'nova_prime',
@@ -1067,7 +1074,7 @@
                 color: '#ffd60a',
                 accent: '#fb923c',
                 desc: '최상급 제국 기체. 시작 시 중력 특이점 LV.1을 기본 장착합니다.',
-                stats: { hp: 125, speed: 325, dmgMult: 1.24, fireRate: 1.14, magnet: 1.25, maxDash: 3, startAugment: 'singularity' }
+                stats: { hp: 125, shield: 55, speed: 325, dmgMult: 1.24, fireRate: 1.14, magnet: 1.25, maxDash: 3, startAugment: 'singularity' }
             }
         ];
 
@@ -1096,6 +1103,7 @@
             { id: 'overclock', en: 'OVERCLOCK CORE', name: '오버클럭 코어', icon: '🔥', tag: '강화', rarity: 'common', maxLv: 5, weight: 1.0, desc: () => `공격 속도 +18% 및 치명타 확률 +7% 영구 상승.` },
             { id: 'hyper_magnet', en: 'HYPER MAGNET', name: '하이퍼 마그넷', icon: '🧲', tag: '기동', rarity: 'common', maxLv: 4, weight: 0.95, desc: () => `보석 자석 반경 ×1.65배 및 이동 속도 +8% 상승합니다.` },
             { id: 'vitality_core', en: 'TITAN HULL', name: '타이탄 장갑 코어', icon: '❤️', tag: '체력', rarity: 'common', maxLv: 5, weight: 0.95, desc: (lv) => `최대 체력이 영구적으로 +35 확장됩니다. (누적 +${lv * 35} · 잃은 체력은 회복되지 않음)` },
+            { id: 'shield_core', en: 'SHIELD MATRIX', name: '쉴드 매트릭스', icon: '🛡️', tag: '쉴드', rarity: 'rare', maxLv: 4, weight: 0.92, desc: (lv) => `최대 쉴드 +25(누적 +${lv * 25}) 및 즉시 +25 충전, 재충전 대기시간 단축(${Math.max(3.5, 6.0 - lv * 0.5).toFixed(1)}초) & 초당 +${lv * 2} 가속.` },
             { id: 'phantom_echo', en: 'PHANTOM ECHO', name: '팬텀 잔상 기뢰', icon: '💥', tag: '대시', rarity: 'epic', maxLv: 4, weight: 0.75, desc: (lv) => `최대 대시 +1 및 대시 자리에 고폭 잔상 기뢰(${45 + lv * 22} 피해)를 남깁니다.` },
             { id: 'executioner', en: 'EXECUTIONER', name: '엑스큐셔너', icon: '☠️', tag: '처형', rarity: 'epic', maxLv: 3, weight: 0.7, desc: () => `체력 30% 이하 일반 적 즉시 처형 & 치명타 피해량 +45% 상승.` },
             { id: 'singularity', en: 'SINGULARITY', name: '중력 특이점', icon: '🌀', tag: '궁극', rarity: 'mythic', maxLv: 4, weight: 0.5, desc: (lv) => `적 군집에 블랙홀을 소환해 끌어당기며 초당 ${28 + lv * 18} 피해를 줍니다.` },
@@ -1105,36 +1113,14 @@
             { id: 'emp_storm', en: 'EMP STORM', name: 'EMP 스톰', icon: '🌩️', tag: '소거', rarity: 'epic', maxLv: 4, weight: 0.8, desc: (lv) => `${(4.8 - lv * 0.45).toFixed(2)}초마다 반경 ${175 + lv * 32}px 적 탄막을 소거하고 피해(${36 + lv * 18})와 둔화를 줍니다.` },
             { id: 'plasma_drone', en: 'ESCORT DRONE', name: '전술 호위 드론', icon: '🛰️', tag: '드론', rarity: 'epic', maxLv: 4, weight: 0.82, desc: (lv) => `자동으로 적을 추적 사격하는 네온 호위 드론을 총 ${lv}기 배치합니다.` },
             { id: 'frost_aura', en: 'ZERO AURA', name: '절대영도 오라', icon: '🧊', tag: '장판', rarity: 'rare', maxLv: 4, weight: 0.9, desc: (lv) => `주변 반경 ${125 + lv * 22}px 내 적을 상시 둔화시키고 초당 ${16 + lv * 11} 냉기 피해를 줍니다.` },
-            { id: 'hyper_nova', en: 'SUPERNOVA', name: '슈퍼노바 리액터', icon: '☢️', tag: '폭발', rarity: 'mythic', maxLv: 3, weight: 0.55, desc: (lv) => `30킬마다 주변 적 탄막을 지우고 초대형 폭발(${180 + lv * 95} 피해)을 일으킵니다.` }
+            { id: 'hyper_nova', en: 'SUPERNOVA', name: '슈퍼노바 리액터', icon: '☢️', tag: '폭발', rarity: 'mythic', maxLv: 3, weight: 0.55, desc: (lv) => `30킬마다 주변 적 탄막을 지우고 초대형 폭발(${180 + lv * 95} 피해)을 일으킵니다.` },
+            // ---- NEW 5 OFFENSIVE AUGMENTS ----
+            { id: 'venom_rounds', en: 'VENOM CORROSION', name: '베놈 코로전', icon: '🧪', tag: '독·지속', rarity: 'rare', maxLv: 4, weight: 0.95, desc: (lv) => `주 무기 명중 시 3.5초간 중독(스택당 초당 ${12 + lv * 6} 피해 · 최대 ${lv + 1}중첩). 중독 적 처치 시 반경 ${75 + lv * 14}px 독 폭발로 전염!` },
+            { id: 'plasma_boomerang', en: 'NEON BOOMERANG', name: '플라즈마 부메랑', icon: '🪃', tag: '왕복', rarity: 'epic', maxLv: 4, weight: 0.86, desc: (lv) => `${Math.max(1.85, 3.0 - lv * 0.28).toFixed(2)}초마다 적을 관통해 되돌아오는 부메랑 ${lv}기 투척(왕복 2회 ${32 + lv * 12} 피해 · 적탄 절단).` },
+            { id: 'orbital_laser', en: 'SOLAR STRIKE', name: '솔라 빔 스트라이크', icon: '☀️', tag: '폭격', rarity: 'mythic', maxLv: 3, weight: 0.58, desc: (lv) => `${Math.max(3.6, 5.8 - lv * 0.65).toFixed(2)}초마다 보스·고체력 적 ${lv}곳에 0.55초 조준 후 거대 궤도 레이저 폭격(${130 + lv * 65} 피해 · 탄막 소거)!` },
+            { id: 'napalm_mine', en: 'MAGMA MINE', name: '네온 마그마 지뢰', icon: '🌋', tag: '화염장판', rarity: 'rare', maxLv: 4, weight: 0.88, desc: (lv) => `${Math.max(2.0, 3.8 - lv * 0.45).toFixed(2)}초마다 화염 지뢰 투하. 폭발(${42 + lv * 20} 피해) 후 3.5초간 용암 장판(초당 ${22 + lv * 14} 화상) 생성!` },
+            { id: 'dimension_slash', en: 'VOID SLASH', name: '차원 참격', icon: '🗡️', tag: '검기', rarity: 'epic', maxLv: 4, weight: 0.86, desc: (lv) => `${Math.max(1.8, 3.2 - lv * 0.35).toFixed(2)}초마다 최근접 적 군집에 연속 검기 ${lv}회(${58 + lv * 26} 피해 · 보스/탱커 ×1.35배 · 탄막 절단)!` }
         ];
-
-        const BOT_PROFILES = {
-            endless_open: [
-                { name: 'VEX_PRIME', score: 42800, time: 245, level: 18, shipId: 'nova_prime', trailId: 'hyper_rainbow', quote: '무한 우주의 왕좌는 내 것', augments: { singularity: 3, orbitals: 3, multishot: 4, phase_cloak: 1 } },
-                { name: 'CYBER_MIN', score: 29400, time: 188, level: 14, shipId: 'crimson_edge', trailId: 'plasma_magenta', quote: '그레이즈만 50번 찍었다', augments: { orbitals: 3, bullet_reflect: 2, piercing_shot: 2, chain_lightning: 3 } },
-                { name: 'KRONOS_7', score: 18600, time: 132, level: 11, shipId: 'volt_fang', trailId: 'solar_gold', quote: '보스 2마리 광선 실화냐', augments: { chain_lightning: 3, multishot: 3, emp_storm: 2 } },
-                { name: 'ECHO_ZERO', score: 9800, time: 86, level: 8, shipId: 'apex_v1', trailId: 'neon_cyan', quote: '입문자에게 딱 좋은 속도감', augments: { multishot: 2, hyper_magnet: 2, vitality_core: 2 } },
-                { name: 'STAR_K', score: 4500, time: 52, level: 5, shipId: 'apex_v1', trailId: 'neon_cyan', quote: '폭탄 5초 안에 먹기 성공!', augments: { ricochet: 1, cryo_nova: 1 } }
-            ],
-            endless_bounded: [
-                { name: 'ARENA_GOD', score: 34200, time: 214, level: 16, shipId: 'crimson_edge', trailId: 'solar_gold', quote: '제한 구역 코너링이 예술', augments: { orbitals: 4, phantom_echo: 3, bullet_reflect: 3 } },
-                { name: 'IRON_WALL', score: 21500, time: 154, level: 12, shipId: 'nova_prime', trailId: 'void_violet', quote: '위상 투명화 나오면 무조건 집음', augments: { phase_cloak: 2, singularity: 2, vitality_core: 3 } },
-                { name: 'DRIFT_X', score: 13200, time: 108, level: 9, shipId: 'volt_fang', trailId: 'neon_cyan', quote: '아레나가 긴장감 2배네', augments: { piercing_shot: 3, plasma_drone: 2 } },
-                { name: 'PULSE_NEO', score: 6900, time: 68, level: 6, shipId: 'apex_v1', trailId: 'plasma_magenta', quote: '반사 떠서 살았다 ㅋㅋ', augments: { bullet_reflect: 1, multishot: 2 } }
-            ],
-            daily_open: [
-                { name: 'BLITZ_ACE', score: 36400, time: 221, level: 17, shipId: 'nova_prime', trailId: 'solar_gold', quote: '오늘 시드 꿀조합 발견!', augments: { multishot: 4, homing_missiles: 3, hyper_nova: 2 } },
-                { name: 'NOVA_KIM', score: 24900, time: 169, level: 13, shipId: 'volt_fang', trailId: 'hyper_rainbow', quote: '데일리 1위 도전 중', augments: { chain_lightning: 4, piercing_shot: 2, overclock: 3 } },
-                { name: 'ZERO_G', score: 14100, time: 112, level: 9, shipId: 'crimson_edge', trailId: 'neon_cyan', quote: '그레이즈 타이밍 익숙해졌다', augments: { orbitals: 2, frost_aura: 2 } },
-                { name: 'ASTRO_99', score: 7400, time: 74, level: 6, shipId: 'apex_v1', trailId: 'void_violet', quote: '매일 기록 갱신하는 맛!', augments: { multishot: 2, hyper_magnet: 1 } }
-            ],
-            daily_bounded: [
-                { name: 'CAGE_MASTER', score: 31800, time: 196, level: 15, shipId: 'crimson_edge', trailId: 'plasma_magenta', quote: '제한 구역 반사 빌드가 최강', augments: { bullet_reflect: 3, orbitals: 3, emp_storm: 2 } },
-                { name: 'SILENT_VEC', score: 20200, time: 144, level: 12, shipId: 'nova_prime', trailId: 'neon_cyan', quote: '보스 광선 1.5초 전에 대시!', augments: { phase_cloak: 1, singularity: 2, cryo_nova: 2 } },
-                { name: 'HEX_PILOT', score: 11500, time: 94, level: 8, shipId: 'volt_fang', trailId: 'solar_gold', quote: '아레나 데일리 심장 쫄깃함', augments: { piercing_shot: 2, multishot: 2 } },
-                { name: 'ROOKIE_UP', score: 5200, time: 58, level: 5, shipId: 'apex_v1', trailId: 'neon_cyan', quote: '다음 판엔 1만점 간다', augments: { vitality_core: 1, overclock: 1 } }
-            ]
-        };
 
         /* =========================================================
            3. UTILITIES & CRYPTO HELPERS
@@ -1269,7 +1255,7 @@
                 ? 'border-amber-400/60 bg-amber-950/90 text-amber-200'
                 : tone === 'rose'
                     ? 'border-rose-400/60 bg-rose-950/90 text-rose-200'
-                    : 'border-cyan-400/55 bg-slate-950/92 text-cyan-200';
+                    : 'border-cyan-400/55 bg-slate-950/90 text-cyan-200';
             const el = document.createElement('div');
             el.className = `toast-item px-4 py-2 rounded-2xl border text-xs font-bold shadow-xl text-center backdrop-blur-md ${toneCls}`;
             el.textContent = msg;
@@ -1528,6 +1514,14 @@
 
             playShoot(crit = false) { this.tone(crit ? 680 : 480, 0.06, 'triangle', 0.028, 170); }
             playHit() { this.tone(180, 0.16, 'sawtooth', 0.08, 60); }
+            playShieldHit() {
+                this.tone(540, 0.1, 'triangle', 0.065, 290);
+                this.tone(880, 0.07, 'sine', 0.04, 620);
+            }
+            playShieldBreak() {
+                this.tone(620, 0.24, 'sawtooth', 0.095, 110);
+                this.tone(310, 0.28, 'triangle', 0.08, 70);
+            }
             playExplosion(big = false) {
                 this.tone(big ? 95 : 150, big ? 0.42 : 0.16, 'sawtooth', big ? 0.12 : 0.045, 34);
                 if (big) this.tone(62, 0.48, 'triangle', 0.1, 24);
@@ -1582,6 +1576,26 @@
             }
             playGoldDrone() {
                 [784, 988, 1318].forEach((f, i) => setTimeout(() => this.tone(f, 0.14, 'triangle', 0.075), i * 50));
+            }
+            // New offensive augment SFX
+            playVenomPop() {
+                this.tone(340, 0.15, 'sine', 0.045, 620);
+                this.tone(220, 0.18, 'triangle', 0.03, 140);
+            }
+            playBoomerang() {
+                this.tone(280, 0.14, 'triangle', 0.045, 560);
+            }
+            playOrbitalStrike() {
+                this.tone(210, 0.44, 'sawtooth', 0.1, 46);
+                this.tone(920, 0.24, 'sine', 0.055, 190);
+            }
+            playNapalmBlast() {
+                this.tone(135, 0.34, 'sawtooth', 0.085, 38);
+                this.tone(80, 0.28, 'triangle', 0.065, 28);
+            }
+            playSlash() {
+                this.tone(1480, 0.11, 'sawtooth', 0.045, 220);
+                this.tone(880, 0.08, 'triangle', 0.035, 320);
             }
 
             startBgm() {
@@ -1889,6 +1903,11 @@
                         const accProfSnap = await getDoc(this.accountProfileRef(sData.accountId));
                         if (accProfSnap.exists()) {
                             this.profile = this.normalizeProfile({ ...accProfSnap.data(), accountId: sData.accountId, username: sData.username || accProfSnap.data().username });
+                            if (this.profile.bestDailyDate !== getTodayKeyKST()) {
+                                this.profile.bestDaily = 0;
+                                this.profile.bestDailyBounded = 0;
+                                this.profile.bestDailyDate = getTodayKeyKST();
+                            }
                             this.onUpdate();
                             return;
                         }
@@ -1982,26 +2001,11 @@
                 return `${mode === 'daily' ? 'daily' : 'endless'}_${spaceMode === 'bounded' ? 'bounded' : 'open'}`;
             }
 
-            getMergedLeaderboard(mode, spaceMode, realOnly = false) {
+            getMergedLeaderboard(mode, spaceMode) {
                 const key = this.getBoardKey(mode, spaceMode);
-                const real = (this.leaderboards[key] || []).map(r => ({ ...r, isReal: true }));
-                const bots = realOnly ? [] : (BOT_PROFILES[key] || []).map((b, i) => ({
-                    id: `bot_${key}_${i}`,
-                    uid: `bot_${key}_${i}`,
-                    accountId: null,
-                    name: `${b.name} [BOT]`,
-                    score: b.score,
-                    time: b.time,
-                    level: b.level,
-                    shipId: b.shipId,
-                    trailId: b.trailId,
-                    spaceMode,
-                    augments: b.augments || {},
-                    quote: b.quote || '',
-                    isReal: false,
-                    isVerified: false
-                }));
-                return [...real, ...bots].sort((a, b) => b.score - a.score);
+                return (this.leaderboards[key] || [])
+                    .map(r => ({ ...r, isReal: true }))
+                    .sort((a, b) => b.score - a.score);
             }
 
             getRealPlayerCount(mode, spaceMode) {
@@ -2013,7 +2017,7 @@
             }
 
             getMyRank(mode, spaceMode) {
-                const list = this.getMergedLeaderboard(mode, spaceMode, false);
+                const list = this.getMergedLeaderboard(mode, spaceMode);
                 const myId = this.getMyIdentityKey();
                 const idx = list.findIndex(r => r.isReal && (r.accountId === myId || r.uid === myId || r.uid === this.uid));
                 return idx >= 0 ? idx + 1 : null;
@@ -2197,7 +2201,7 @@
                     }
                 }
 
-                const merged = this.getMergedLeaderboard(summary.mode, summary.spaceMode, false);
+                const merged = this.getMergedLeaderboard(summary.mode, summary.spaceMode);
                 const rankIdx = merged.findIndex(r => r.score <= summary.score);
                 const rankNum = rankIdx >= 0 ? rankIdx + 1 : merged.length + 1;
                 return { isNewBest, rankText: `예상 순위 #${rankNum}` };
@@ -2263,7 +2267,6 @@
                 this.spaceMode = 'open';
                 this.lbTab = 'endless';
                 this.lbSpaceTab = 'open';
-                this.lbRealOnly = false;
                 this.authMode = 'login';
 
                 this.time = 0;
@@ -2295,6 +2298,10 @@
                 this.lightnings = [];
                 this.singularities = [];
                 this.echoBombs = [];
+                this.boomerangs = [];
+                this.orbitalStrikes = [];
+                this.magmaZones = [];
+                this.slashes = [];
                 this.bossBeams = [];
                 this.bossAoes = [];
                 this.floatTexts = [];
@@ -2535,6 +2542,11 @@
                     r: 14,
                     hp: st.hp,
                     maxHp: st.hp,
+                    shield: st.shield || 40,
+                    maxShield: st.shield || 40,
+                    shieldRegenDelay: 6.0,
+                    shieldRegenRate: 8.0,
+                    shieldDelayTimer: 0,
                     speed: st.speed,
                     dmgMult: st.dmgMult,
                     fireRate: st.fireRate,
@@ -2554,6 +2566,10 @@
                     pierceTimer: 0.25,
                     singularityTimer: 3.5,
                     empTimer: 1.6,
+                    boomerangTimer: 1.2,
+                    orbitalStrikeTimer: 2.0,
+                    napalmTimer: 1.6,
+                    slashTimer: 1.3,
                     droneAngle: 0,
                     droneFireTimer: 0.4,
                     orbitalAngle: 0,
@@ -2586,6 +2602,10 @@
                 this.lightnings = [];
                 this.singularities = [];
                 this.echoBombs = [];
+                this.boomerangs = [];
+                this.orbitalStrikes = [];
+                this.magmaZones = [];
+                this.slashes = [];
                 this.bossBeams = [];
                 this.bossAoes = [];
                 this.floatTexts = [];
@@ -2666,6 +2686,15 @@
                     if (!isFreeStart) {
                         this.addFloatText(p.x, p.y - 26, '+35 MAX HP', '#fb7185', 15);
                     }
+                } else if (id === 'shield_core') {
+                    p.maxShield += 25;
+                    p.shield = Math.min(p.maxShield, p.shield + 25);
+                    p.shieldRegenDelay = Math.max(3.5, p.shieldRegenDelay - 0.5);
+                    p.shieldRegenRate += 2.0;
+                    p.shieldDelayTimer = 0;
+                    if (!isFreeStart) {
+                        this.addFloatText(p.x, p.y - 26, '+25 MAX SH', '#38bdf8', 15);
+                    }
                 } else if (id === 'phantom_echo') {
                     p.maxDash += 1;
                     p.dashCharges = p.maxDash;
@@ -2684,6 +2713,16 @@
                     p.empTimer = 0.8;
                 } else if (id === 'hyper_nova' && p.augments[id] === 1) {
                     this.novaKills = 0;
+                } else if (id === 'venom_rounds' && p.augments[id] === 1 && !isFreeStart) {
+                    this.addFloatText(p.x, p.y - 26, 'VENOM ARMED!', '#4ade80', 15);
+                } else if (id === 'plasma_boomerang' && p.augments[id] === 1) {
+                    p.boomerangTimer = 0.35;
+                } else if (id === 'orbital_laser' && p.augments[id] === 1) {
+                    p.orbitalStrikeTimer = 0.6;
+                } else if (id === 'napalm_mine' && p.augments[id] === 1) {
+                    p.napalmTimer = 0.4;
+                } else if (id === 'dimension_slash' && p.augments[id] === 1) {
+                    p.slashTimer = 0.45;
                 }
             }
 
@@ -2885,7 +2924,47 @@
                 if (!p || this.state !== 'PLAYING') return;
                 if (p.invulnTimer > 0 || p.dashTimer > 0 || p.cloakActiveTimer > 0) return;
 
-                // Shield completely removed: all damage applies directly to HP
+                // Any hit resets shield recharge delay so dodging stays rewarding
+                p.shieldDelayTimer = p.shieldRegenDelay;
+
+                if (p.shield > 0) {
+                    const absorbed = Math.min(p.shield, rawDmg);
+                    p.shield -= absorbed;
+                    if (p.shield < 0.01) p.shield = 0;
+                    const remain = rawDmg - absorbed;
+
+                    if (remain <= 0.01) {
+                        // Damage completely absorbed by energy shield
+                        p.invulnTimer = 0.55;
+                        this.combo = Math.max(1.0, this.combo - 0.3);
+                        if (p.shield <= 0) {
+                            sound.playShieldBreak();
+                            this.damageFlash = 0.35;
+                            this.shake(8, 0.2);
+                            this.addShockwave(p.x, p.y, 112, '#38bdf8', 0.36);
+                            this.spawnParticles(p.x, p.y, '#38bdf8', 14, 155, 2.8);
+                            this.addFloatText(p.x, p.y - 36, 'SHIELD BREAK!', '#7dd3fc', 15);
+                        } else {
+                            sound.playShieldHit();
+                            this.shake(4.5, 0.14);
+                            this.addShockwave(p.x, p.y, 64, '#38bdf8', 0.24);
+                            this.spawnParticles(p.x, p.y, '#38bdf8', 7, 115, 2.4);
+                        }
+                        this.addFloatText(bx ?? p.x, (by ?? p.y) - 20, `SH -${Math.round(absorbed)}`, '#38bdf8', 14);
+
+                        const cryoLv = p.augments['cryo_nova'] || 0;
+                        if (cryoLv > 0) this.triggerCryoNova(cryoLv);
+                        return;
+                    }
+
+                    // Shield broke and remaining damage overflows to HP
+                    sound.playShieldBreak();
+                    this.addShockwave(p.x, p.y, 115, '#38bdf8', 0.36);
+                    this.spawnParticles(p.x, p.y, '#38bdf8', 14, 160, 2.8);
+                    this.addFloatText(p.x, p.y - 38, 'SHIELD BREAK!', '#7dd3fc', 15);
+                    rawDmg = remain;
+                }
+
                 p.hp -= rawDmg;
                 p.invulnTimer = 0.72;
                 this.damageFlash = 0.7;
@@ -2932,9 +3011,11 @@
                 let dmg = rawDmg;
                 if (opts.isCrit) {
                     this.addFloatText(e.x + (Math.random() - 0.5) * 14, e.y - e.r - 4, `${Math.round(dmg)}!`, '#ffd60a', 14);
+                } else if (opts.floatColor) {
+                    this.addFloatText(e.x + (Math.random() - 0.5) * 12, e.y - e.r - 2, `${Math.round(dmg)}`, opts.floatColor, 11);
                 }
                 e.hp -= dmg;
-                e.hitFlash = 0.12;
+                if (!opts.noFlash) e.hitFlash = 0.12;
 
                 // Executioner threshold check
                 const execLv = p?.augments['executioner'] || 0;
@@ -2949,7 +3030,42 @@
                 }
 
                 if (e.hp <= 0) {
-                    this.killEnemy(e, { fromNova: opts.fromNova });
+                    this.killEnemy(e, { fromNova: opts.fromNova, noPoisonSpread: opts.noPoisonSpread });
+                }
+            }
+
+            applyPoison(e, lv, dur = 3.5) {
+                const p = this.player;
+                if (!e || !p || lv <= 0) return;
+                const maxStacks = lv + 1;
+                e.poisonStacks = Math.min(maxStacks, (e.poisonStacks || 0) + 1);
+                e.poisonTimer = Math.max(e.poisonTimer || 0, dur);
+                e.poisonDps = Math.max(e.poisonDps || 0, (12 + lv * 6) * p.dmgMult);
+                e.poisonLv = Math.max(e.poisonLv || 0, lv);
+                if (e.poisonTickTimer === undefined || e.poisonTickTimer <= 0) {
+                    e.poisonTickTimer = 0.35;
+                }
+            }
+
+            triggerPoisonBurst(e, lv) {
+                const p = this.player;
+                if (!p || !e || e._poisonBursted) return;
+                e._poisonBursted = true;
+                const rad = 75 + lv * 14;
+                const burstDmg = (18 + lv * 10) * p.dmgMult;
+
+                sound.playVenomPop();
+                this.addShockwave(e.x, e.y, rad, '#4ade80', 0.34);
+                this.spawnParticles(e.x, e.y, '#4ade80', 12, 130, 3.0);
+
+                const snap = [...this.enemies];
+                for (const other of snap) {
+                    if (this.state !== 'PLAYING') return;
+                    if (!other || other === e || other.hp <= 0) continue;
+                    if (distSq(e.x, e.y, other.x, other.y) <= rad * rad) {
+                        this.applyPoison(other, lv, 2.8);
+                        this.damageEnemy(other, burstDmg, { allowChain: false, floatColor: '#4ade80' });
+                    }
                 }
             }
 
@@ -3058,6 +3174,11 @@
                     }
                 }
 
+                // Venom Corrosion contagion burst on poisoned enemy death!
+                if (e.poisonTimer > 0 && e.poisonStacks > 0 && !opts.noSplit && !opts.noPoisonSpread) {
+                    this.triggerPoisonBurst(e, e.poisonLv || 1);
+                }
+
                 // Supernova Reactor kill counter (30 kills -> massive explosion + bullet wipe)
                 const novaLv = p?.augments['hyper_nova'] || 0;
                 if (novaLv > 0 && !opts.fromNova && this.state === 'PLAYING') {
@@ -3143,6 +3264,122 @@
                 showToast('☢️ 슈퍼노바 폭발! 주변 적 & 탄막 대소거!', 'gold');
             }
 
+            // 1) Spawn Plasma Boomerangs (pierce out & back + slice bullets)
+            spawnBoomerangs(lv) {
+                const p = this.player;
+                if (!p || this.enemies.length === 0) return;
+                const tgt = this.findNearestEnemy(p.x, p.y);
+                const baseA = tgt ? Math.atan2(tgt.y - p.y, tgt.x - p.x) : p.angle;
+                const spd = 610;
+                const outDist = 380 + lv * 30;
+                const spread = 0.36;
+
+                for (let i = 0; i < lv; i++) {
+                    const a = baseA + (i - (lv - 1) / 2) * spread;
+                    this.boomerangs.push({
+                        x: p.x + Math.cos(a) * 14,
+                        y: p.y + Math.sin(a) * 14,
+                        vx: Math.cos(a) * spd,
+                        vy: Math.sin(a) * spd,
+                        r: 22,
+                        spin: 0,
+                        phase: 'out',
+                        outTimer: outDist / spd,
+                        returnTimer: 1.9,
+                        dmg: Math.round((32 + lv * 12) * p.dmgMult),
+                        color: i % 2 === 0 ? '#a855f7' : '#00f5d4',
+                        hitSet: new Set(),
+                        trail: []
+                    });
+                }
+                sound.playBoomerang();
+            }
+
+            // 2) Spawn Solar Beam Orbital Strikes (targets bosses & highest HP enemies)
+            spawnOrbitalStrikes(lv) {
+                const p = this.player;
+                if (!p || this.enemies.length === 0) return;
+                const sorted = [...this.enemies]
+                    .filter(e => e && e.hp > 0)
+                    .sort((a, b) => {
+                        if (a.isBoss !== b.isBoss) return a.isBoss ? -1 : 1;
+                        return b.hp - a.hp;
+                    });
+                const targets = sorted.slice(0, lv);
+                if (targets.length === 0) return;
+
+                const blastR = 95 + lv * 18;
+                const dmg = (130 + lv * 65) * p.dmgMult;
+
+                for (const tgt of targets) {
+                    this.orbitalStrikes.push({
+                        target: tgt,
+                        x: tgt.x,
+                        y: tgt.y,
+                        r: blastR,
+                        telegraph: 0.55,
+                        maxTelegraph: 0.55,
+                        fireTimer: 0.42,
+                        maxFireTimer: 0.42,
+                        firing: false,
+                        dmg
+                    });
+                }
+            }
+
+            // 3) Drop Magma Mine (leaves 3.5s lava pool on detonation)
+            dropNapalmMine(lv) {
+                const p = this.player;
+                if (!p) return;
+                const maxZones = Math.min(12, 6 + lv);
+                while (this.magmaZones.length >= maxZones) {
+                    this.magmaZones.shift();
+                }
+                const rad = 105 + lv * 18;
+                this.magmaZones.push({
+                    phase: 'mine',
+                    x: p.x,
+                    y: p.y,
+                    r: rad,
+                    armTimer: 0.25,
+                    life: 4.5,
+                    maxPoolLife: 3.5,
+                    blastDmg: (42 + lv * 20) * p.dmgMult,
+                    dps: (22 + lv * 14) * p.dmgMult,
+                    tickTimer: 0
+                });
+            }
+
+            // 4) Execute Dimensional Katana Cross-Slashes on nearest cluster
+            spawnDimensionSlashes(lv) {
+                const p = this.player;
+                if (!p) return;
+                const tgt = this.findNearestEnemy(p.x, p.y, 580);
+                if (!tgt) return;
+
+                const len = 175 + lv * 22;
+                const dmg = (58 + lv * 26) * p.dmgMult;
+                const baseAngle = Math.atan2(tgt.y - p.y, tgt.x - p.x);
+                const angles = [baseAngle + 0.55, baseAngle - 0.55, baseAngle + Math.PI * 0.5, baseAngle];
+                const colors = ['#f472b6', '#00f5d4', '#a855f7', '#ffd60a'];
+
+                for (let k = 0; k < lv; k++) {
+                    this.slashes.push({
+                        x: tgt.x + (k > 0 ? (Math.random() - 0.5) * 32 : 0),
+                        y: tgt.y + (k > 0 ? (Math.random() - 0.5) * 32 : 0),
+                        angle: angles[k % angles.length],
+                        len,
+                        width: 44,
+                        dmg,
+                        color: colors[k % colors.length],
+                        delay: k * 0.065,
+                        triggered: false,
+                        life: 0.28,
+                        maxLife: 0.28
+                    });
+                }
+            }
+
             updateNewAugments(dt) {
                 const p = this.player;
                 if (!p) return;
@@ -3199,6 +3436,287 @@
                         if (e.hp > 0 && distSq(p.x, p.y, e.x, e.y) <= r2) {
                             e.slowTimer = Math.max(e.slowTimer, 0.35);
                             this.damageEnemy(e, dps * dt, { allowChain: false });
+                        }
+                    }
+                }
+
+                // 4) Plasma Boomerang
+                const bmLv = p.augments['plasma_boomerang'] || 0;
+                if (bmLv > 0) {
+                    p.boomerangTimer -= dt;
+                    if (p.boomerangTimer <= 0 && this.enemies.length > 0) {
+                        this.spawnBoomerangs(bmLv);
+                        p.boomerangTimer = Math.max(1.85, 3.0 - bmLv * 0.28);
+                    }
+                }
+
+                // 5) Solar Beam Orbital Strike
+                const orbLv = p.augments['orbital_laser'] || 0;
+                if (orbLv > 0) {
+                    p.orbitalStrikeTimer -= dt;
+                    if (p.orbitalStrikeTimer <= 0 && this.enemies.length > 0) {
+                        this.spawnOrbitalStrikes(orbLv);
+                        p.orbitalStrikeTimer = Math.max(3.6, 5.8 - orbLv * 0.65);
+                    }
+                }
+
+                // 6) Neon Magma Mine
+                const napLv = p.augments['napalm_mine'] || 0;
+                if (napLv > 0) {
+                    p.napalmTimer -= dt;
+                    if (p.napalmTimer <= 0) {
+                        this.dropNapalmMine(napLv);
+                        p.napalmTimer = Math.max(2.0, 3.8 - napLv * 0.45);
+                    }
+                }
+
+                // 7) Dimension Slash
+                const slLv = p.augments['dimension_slash'] || 0;
+                if (slLv > 0) {
+                    p.slashTimer -= dt;
+                    if (p.slashTimer <= 0 && this.findNearestEnemy(p.x, p.y, 580)) {
+                        this.spawnDimensionSlashes(slLv);
+                        p.slashTimer = Math.max(1.8, 3.2 - slLv * 0.35);
+                    }
+                }
+            }
+
+            updatePoisonDots(dt) {
+                const snap = [...this.enemies];
+                for (const e of snap) {
+                    if (this.state !== 'PLAYING') return;
+                    if (!e || e.hp <= 0 || !(e.poisonTimer > 0) || !(e.poisonStacks > 0)) continue;
+
+                    e.poisonTimer -= dt;
+                    e.poisonFxTimer = (e.poisonFxTimer || 0) - dt;
+                    if (e.poisonFxTimer <= 0) {
+                        e.poisonFxTimer = 0.22;
+                        this.particles.push({
+                            x: e.x + (Math.random() - 0.5) * e.r * 1.4,
+                            y: e.y + (Math.random() - 0.5) * e.r,
+                            vx: (Math.random() - 0.5) * 18,
+                            vy: -26 - Math.random() * 24,
+                            color: '#4ade80',
+                            size: 2.2 + Math.random() * 1.8,
+                            life: 0.45,
+                            maxLife: 0.45
+                        });
+                    }
+
+                    e.poisonTickTimer = (e.poisonTickTimer ?? 0.35) - dt;
+                    if (e.poisonTickTimer <= 0) {
+                        e.poisonTickTimer = 0.35;
+                        const tickDmg = (e.poisonDps || 12) * e.poisonStacks * 0.35;
+                        this.damageEnemy(e, tickDmg, { allowChain: false, floatColor: '#4ade80', noFlash: true });
+                    }
+
+                    if (e.poisonTimer <= 0) {
+                        e.poisonTimer = 0;
+                        e.poisonStacks = 0;
+                    }
+                }
+            }
+
+            updateBoomerangs(dt) {
+                const p = this.player;
+                if (!p) return;
+
+                for (let i = this.boomerangs.length - 1; i >= 0; i--) {
+                    const bm = this.boomerangs[i];
+                    bm.spin += 18 * dt;
+
+                    if (bm.phase === 'out') {
+                        bm.outTimer -= dt;
+                        bm.x += bm.vx * dt;
+                        bm.y += bm.vy * dt;
+                        if (bm.outTimer <= 0) {
+                            bm.phase = 'return';
+                            bm.hitSet.clear(); // Second hit on return trip!
+                        }
+                    } else {
+                        bm.returnTimer -= dt;
+                        const dx = p.x - bm.x;
+                        const dy = p.y - bm.y;
+                        const d = Math.hypot(dx, dy) || 1;
+                        if (d <= p.r + 22 || bm.returnTimer <= 0) {
+                            this.boomerangs.splice(i, 1);
+                            continue;
+                        }
+                        const retSpd = 740;
+                        bm.x += (dx / d) * retSpd * dt;
+                        bm.y += (dy / d) * retSpd * dt;
+                    }
+
+                    bm.trail.push({ x: bm.x, y: bm.y });
+                    if (bm.trail.length > 7) bm.trail.shift();
+
+                    // Slice enemy bullets
+                    for (let bi = this.enemyBullets.length - 1; bi >= 0; bi--) {
+                        const eb = this.enemyBullets[bi];
+                        if (distSq(bm.x, bm.y, eb.x, eb.y) <= (bm.r + eb.r + 3) * (bm.r + eb.r + 3)) {
+                            this.spawnParticles(eb.x, eb.y, bm.color, 2, 70, 2);
+                            this.enemyBullets.splice(bi, 1);
+                        }
+                    }
+
+                    // Pierce enemies
+                    const snap = [...this.enemies];
+                    for (const e of snap) {
+                        if (this.state !== 'PLAYING') return;
+                        if (!e || e.hp <= 0 || bm.hitSet.has(e)) continue;
+                        const rr = e.r + bm.r;
+                        if (distSq(bm.x, bm.y, e.x, e.y) <= rr * rr) {
+                            bm.hitSet.add(e);
+                            this.damageEnemy(e, bm.dmg, { allowChain: true });
+                            this.spawnParticles(e.x, e.y, bm.color, 4, 110, 2.4);
+                        }
+                    }
+                }
+            }
+
+            updateOrbitalStrikes(dt) {
+                for (let i = this.orbitalStrikes.length - 1; i >= 0; i--) {
+                    const s = this.orbitalStrikes[i];
+                    if (!s.firing) {
+                        if (s.target && s.target.hp > 0) {
+                            const follow = Math.min(1, dt * 10);
+                            s.x += (s.target.x - s.x) * follow;
+                            s.y += (s.target.y - s.y) * follow;
+                        }
+                        s.telegraph -= dt;
+                        if (s.telegraph <= 0) {
+                            s.firing = true;
+                            sound.playOrbitalStrike();
+                            this.shake(9, 0.24);
+                            this.addShockwave(s.x, s.y, s.r, '#fde047', 0.4);
+                            this.grid.applyImpulse(s.x, s.y, s.r * 1.4, 24);
+                            this.spawnParticles(s.x, s.y, '#fde047', 16, 200, 3.4);
+
+                            // Clear enemy bullets inside orbital blast radius
+                            const r2 = s.r * s.r;
+                            this.enemyBullets = this.enemyBullets.filter(b => distSq(s.x, s.y, b.x, b.y) > r2);
+
+                            // Burst damage enemies inside blast radius
+                            const snap = [...this.enemies];
+                            for (const e of snap) {
+                                if (this.state !== 'PLAYING') return;
+                                if (e && e.hp > 0 && distSq(s.x, s.y, e.x, e.y) <= (s.r + e.r * 0.5) * (s.r + e.r * 0.5)) {
+                                    this.damageEnemy(e, s.dmg, { isCrit: true, allowChain: false });
+                                }
+                            }
+                        }
+                    } else {
+                        s.fireTimer -= dt;
+                        if (s.fireTimer <= 0) {
+                            this.orbitalStrikes.splice(i, 1);
+                        }
+                    }
+                }
+            }
+
+            updateMagmaZones(dt) {
+                for (let i = this.magmaZones.length - 1; i >= 0; i--) {
+                    const m = this.magmaZones[i];
+                    if (m.phase === 'mine') {
+                        m.armTimer = Math.max(0, m.armTimer - dt);
+                        m.life -= dt;
+                        let trigger = m.life <= 0;
+                        if (!trigger && m.armTimer <= 0) {
+                            for (const e of this.enemies) {
+                                if (e && e.hp > 0 && distSq(m.x, m.y, e.x, e.y) <= (e.r + 52) * (e.r + 52)) {
+                                    trigger = true;
+                                    break;
+                                }
+                            }
+                        }
+                        if (trigger) {
+                            m.phase = 'pool';
+                            m.life = m.maxPoolLife;
+                            m.tickTimer = 0.15;
+                            sound.playNapalmBlast();
+                            this.addShockwave(m.x, m.y, m.r, '#fb923c', 0.34);
+                            this.spawnParticles(m.x, m.y, '#fb923c', 16, 170, 3.2);
+                            this.grid.applyImpulse(m.x, m.y, m.r, 18);
+                            const snap = [...this.enemies];
+                            for (const e of snap) {
+                                if (this.state !== 'PLAYING') return;
+                                if (e && e.hp > 0 && distSq(m.x, m.y, e.x, e.y) <= (m.r + e.r * 0.4) * (m.r + e.r * 0.4)) {
+                                    this.damageEnemy(e, m.blastDmg, { allowChain: false, floatColor: '#fb923c' });
+                                }
+                            }
+                        }
+                    } else {
+                        m.life -= dt;
+                        if (Math.random() < 0.25) {
+                            const a = Math.random() * Math.PI * 2;
+                            const rr = Math.random() * m.r * 0.85;
+                            this.particles.push({
+                                x: m.x + Math.cos(a) * rr,
+                                y: m.y + Math.sin(a) * rr,
+                                vx: (Math.random() - 0.5) * 14,
+                                vy: -22 - Math.random() * 20,
+                                color: Math.random() < 0.5 ? '#fb923c' : '#fde047',
+                                size: 2.2,
+                                life: 0.4,
+                                maxLife: 0.4
+                            });
+                        }
+                        m.tickTimer -= dt;
+                        if (m.tickTimer <= 0) {
+                            m.tickTimer = 0.3;
+                            const snap = [...this.enemies];
+                            for (const e of snap) {
+                                if (this.state !== 'PLAYING') return;
+                                if (e && e.hp > 0 && distSq(m.x, m.y, e.x, e.y) <= (m.r + e.r * 0.4) * (m.r + e.r * 0.4)) {
+                                    this.damageEnemy(e, m.dps * 0.3, { allowChain: false, noFlash: true });
+                                }
+                            }
+                        }
+                        if (m.life <= 0) {
+                            this.magmaZones.splice(i, 1);
+                        }
+                    }
+                }
+            }
+
+            updateSlashes(dt) {
+                for (let i = this.slashes.length - 1; i >= 0; i--) {
+                    const sl = this.slashes[i];
+                    if (!sl.triggered) {
+                        sl.delay -= dt;
+                        if (sl.delay <= 0) {
+                            sl.triggered = true;
+                            sound.playSlash();
+                            const dx = Math.cos(sl.angle) * (sl.len / 2);
+                            const dy = Math.sin(sl.angle) * (sl.len / 2);
+                            const x1 = sl.x - dx, y1 = sl.y - dy;
+                            const x2 = sl.x + dx, y2 = sl.y + dy;
+
+                            // Slice enemy bullets inside slash line
+                            for (let bi = this.enemyBullets.length - 1; bi >= 0; bi--) {
+                                const eb = this.enemyBullets[bi];
+                                if (distPointToSegment(eb.x, eb.y, x1, y1, x2, y2) <= sl.width * 0.55 + eb.r) {
+                                    this.spawnParticles(eb.x, eb.y, sl.color, 3, 90, 2.2);
+                                    this.enemyBullets.splice(bi, 1);
+                                }
+                            }
+
+                            // Damage enemies inside slash line (bonus x1.35 vs Boss & Tank)
+                            const snap = [...this.enemies];
+                            for (const e of snap) {
+                                if (this.state !== 'PLAYING') return;
+                                if (!e || e.hp <= 0) continue;
+                                if (distPointToSegment(e.x, e.y, x1, y1, x2, y2) <= sl.width * 0.55 + e.r) {
+                                    const mult = (e.isBoss || e.type === 'tank') ? 1.35 : 1.0;
+                                    this.damageEnemy(e, sl.dmg * mult, { allowChain: true, isCrit: mult > 1 });
+                                    this.spawnParticles(e.x, e.y, sl.color, 5, 130, 2.4);
+                                }
+                            }
+                        }
+                    } else {
+                        sl.life -= dt;
+                        if (sl.life <= 0) {
+                            this.slashes.splice(i, 1);
                         }
                     }
                 }
@@ -3313,9 +3831,9 @@
                         patternTimer: 1.7 + i * 0.9,
                         patternIdx: i,
                         laserTimer: 1.8 + i * 1.1,
-                        laserInterval: 3.0,          // Laser attack every 3.0s
+                        laserInterval: 4.0,          // Laser attack every 4.0s
                         aoeTimer: 2.6 + i * 1.3,
-                        aoeInterval: 4.0,            // Circular AoE every 4.0s
+                        aoeInterval: 6.0,            // Circular AoE every 6.0s
                         chargeState: 'idle',         // 'idle' | 'windup' | 'dashing'
                         chargeTimer: 5.2 + i * 2.1,
                         chargeInterval: 6.8,
@@ -3581,6 +4099,8 @@
                 if (this.state !== 'PLAYING') return;
                 this.updateEnemies(dt);
                 if (this.state !== 'PLAYING') return;
+                this.updatePoisonDots(dt);
+                if (this.state !== 'PLAYING') return;
                 this.updateBossAoes(dt);
                 if (this.state !== 'PLAYING') return;
                 this.updateBossBeams(dt);
@@ -3588,6 +4108,14 @@
                 this.updateOrbitals(dt);
                 if (this.state !== 'PLAYING') return;
                 this.updateNewAugments(dt);
+                if (this.state !== 'PLAYING') return;
+                this.updateBoomerangs(dt);
+                if (this.state !== 'PLAYING') return;
+                this.updateOrbitalStrikes(dt);
+                if (this.state !== 'PLAYING') return;
+                this.updateMagmaZones(dt);
+                if (this.state !== 'PLAYING') return;
+                this.updateSlashes(dt);
                 if (this.state !== 'PLAYING') return;
                 this.updateSingularities(dt);
                 if (this.state !== 'PLAYING') return;
@@ -3605,7 +4133,23 @@
                 const p = this.player;
                 p.invulnTimer = Math.max(0, p.invulnTimer - dt);
 
-                // Dash recharge (Shield regen completely removed!)
+                // Energy Shield delayed regeneration (only recharges after staying unhit)
+                if (p.shield < p.maxShield) {
+                    if (p.shieldDelayTimer > 0) {
+                        p.shieldDelayTimer = Math.max(0, p.shieldDelayTimer - dt);
+                    } else {
+                        const wasEmpty = p.shield <= 0;
+                        p.shield = Math.min(p.maxShield, p.shield + p.shieldRegenRate * dt);
+                        if (wasEmpty && p.shield > 0) {
+                            this.addShockwave(p.x, p.y, 52, '#38bdf8', 0.24);
+                            this.addFloatText(p.x, p.y - 26, 'SHIELD ONLINE', '#38bdf8', 12);
+                        }
+                    }
+                } else {
+                    p.shieldDelayTimer = 0;
+                }
+
+                // Dash recharge
                 if (p.dashCharges < p.maxDash) {
                     p.dashRechargeTimer += dt;
                     if (p.dashRechargeTimer >= p.dashCooldown) {
@@ -3755,6 +4299,7 @@
                             color: '#e0f2fe',
                             life: 1.5,
                             pierce: true,
+                            isVenomSource: true,
                             bounces: 0,
                             hitSet: new Set()
                         });
@@ -3786,11 +4331,13 @@
                 if (!p || !target || target.hp <= 0) return;
                 const multiLv = p.augments['multishot'] || 0;
                 const ricoLv = p.augments['ricochet'] || 0;
+                const venomLv = p.augments['venom_rounds'] || 0;
                 const count = 1 + multiLv;
                 const spread = 0.13;
                 const baseA = Math.atan2(target.y - p.y, target.x - p.x);
                 const isCrit = Math.random() < p.critChance;
                 const dmg = Math.round(24 * p.dmgMult * (isCrit ? p.critMult : 1));
+                const bColor = isCrit ? '#ffd60a' : (venomLv > 0 ? '#4ade80' : p.color);
 
                 for (let i = 0; i < count; i++) {
                     const a = baseA + (i - (count - 1) / 2) * spread;
@@ -3802,7 +4349,8 @@
                         r: isCrit ? 5.5 : 4.5,
                         dmg,
                         isCrit,
-                        color: isCrit ? '#ffd60a' : p.color,
+                        isVenomSource: true,
+                        color: bColor,
                         life: 1.35,
                         bounces: ricoLv,
                         pierce: false,
@@ -3817,6 +4365,7 @@
 
             updateBullets(dt) {
                 const p = this.player;
+                const venomLv = p?.augments['venom_rounds'] || 0;
                 // Player bullets
                 for (let i = this.bullets.length - 1; i >= 0; i--) {
                     const b = this.bullets[i];
@@ -3848,6 +4397,9 @@
                         const rr = e.r + b.r;
                         if (distSq(b.x, b.y, e.x, e.y) <= rr * rr) {
                             b.hitSet.add(e);
+                            if (venomLv > 0 && b.isVenomSource) {
+                                this.applyPoison(e, venomLv, 3.5);
+                            }
                             this.damageEnemy(e, b.dmg, { isCrit: b.isCrit });
                             this.spawnParticles(b.x, b.y, b.color, b.pierce ? 4 : 3, 95, 2.2);
 
@@ -3943,7 +4495,7 @@
                     }
 
                     if (e.isBoss) {
-                        // Independent Laser (3.0s) & Circular AoE (4.0s) timers -> can fire simultaneously!
+                        // Independent Laser (4.0s) & Circular AoE (6.0s) timers -> can fire simultaneously!
                         e.laserTimer -= dt;
                         if (e.laserTimer <= 0) {
                             this.spawnBossLaserAttack(e);
@@ -4493,6 +5045,9 @@
                 // Boss Charge Red Lane Telegraphs & Active Dash Paths
                 this.drawBossChargePaths(ctx);
 
+                // Neon Magma Mines & Burning Lava Pools
+                this.drawMagmaZones(ctx);
+
                 // Shockwaves
                 for (const sw of this.shockwaves) {
                     ctx.save();
@@ -4718,6 +5273,9 @@
                     ctx.restore();
                 }
 
+                // Solar Beam Orbital Strikes
+                this.drawOrbitalStrikes(ctx);
+
                 // Player bullets
                 for (const b of this.bullets) {
                     ctx.save();
@@ -4736,6 +5294,9 @@
                     }
                     ctx.restore();
                 }
+
+                // Plasma Boomerangs
+                this.drawBoomerangs(ctx);
 
                 // Enemy bullets
                 for (const b of this.enemyBullets) {
@@ -4772,6 +5333,9 @@
                     ctx.restore();
                 }
 
+                // Dimensional Slashes
+                this.drawSlashes(ctx);
+
                 // Particles
                 for (const pt of this.particles) {
                     ctx.save();
@@ -4803,6 +5367,186 @@
                 this.drawBossIndicator(ctx);
                 this.drawBombIndicator(ctx);
                 this.drawMagnetIndicator(ctx);
+            }
+
+            drawMagmaZones(ctx) {
+                for (const m of this.magmaZones) {
+                    ctx.save();
+                    if (m.phase === 'mine') {
+                        const pulse = 0.7 + Math.sin(this.time * 18) * 0.3;
+                        ctx.strokeStyle = `rgba(251, 146, 60, ${(0.28 + pulse * 0.25).toFixed(3)})`;
+                        ctx.lineWidth = 1.6;
+                        ctx.setLineDash([7, 7]);
+                        ctx.beginPath();
+                        ctx.arc(m.x, m.y, m.r * 0.52, this.time * 0.8, this.time * 0.8 + Math.PI * 2);
+                        ctx.stroke();
+                        ctx.setLineDash([]);
+
+                        ctx.fillStyle = '#431407';
+                        ctx.strokeStyle = '#fb923c';
+                        ctx.lineWidth = 2.4;
+                        ctx.shadowColor = '#fb923c';
+                        ctx.shadowBlur = 14 * pulse;
+                        ctx.beginPath();
+                        ctx.arc(m.x, m.y, 13, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.stroke();
+
+                        ctx.fillStyle = '#fde047';
+                        ctx.beginPath();
+                        ctx.arc(m.x, m.y, 4.5 + pulse * 2, 0, Math.PI * 2);
+                        ctx.fill();
+                    } else {
+                        const alpha = clamp(m.life / 0.8, 0, 1);
+                        const g = ctx.createRadialGradient(m.x, m.y, 8, m.x, m.y, m.r);
+                        g.addColorStop(0, `rgba(253, 224, 71, ${(0.36 * alpha).toFixed(3)})`);
+                        g.addColorStop(0.5, `rgba(251, 146, 60, ${(0.28 * alpha).toFixed(3)})`);
+                        g.addColorStop(1, 'rgba(234, 88, 12, 0)');
+                        ctx.fillStyle = g;
+                        ctx.beginPath();
+                        ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        ctx.strokeStyle = `rgba(251, 146, 60, ${(0.55 * alpha).toFixed(3)})`;
+                        ctx.lineWidth = 2.2;
+                        ctx.beginPath();
+                        ctx.arc(m.x, m.y, m.r * (0.94 + Math.sin(this.time * 8) * 0.03), 0, Math.PI * 2);
+                        ctx.stroke();
+                    }
+                    ctx.restore();
+                }
+            }
+
+            drawBoomerangs(ctx) {
+                for (const bm of this.boomerangs) {
+                    // Energy trail
+                    if (bm.trail.length > 1) {
+                        for (let i = 0; i < bm.trail.length - 1; i++) {
+                            const r = (i + 1) / bm.trail.length;
+                            ctx.save();
+                            ctx.globalAlpha = r * 0.35;
+                            ctx.strokeStyle = bm.color;
+                            ctx.lineWidth = 8 * r;
+                            ctx.lineCap = 'round';
+                            ctx.beginPath();
+                            ctx.moveTo(bm.trail[i].x, bm.trail[i].y);
+                            ctx.lineTo(bm.trail[i + 1].x, bm.trail[i + 1].y);
+                            ctx.stroke();
+                            ctx.restore();
+                        }
+                    }
+
+                    // Spinning crescent blades
+                    ctx.save();
+                    ctx.translate(bm.x, bm.y);
+                    ctx.rotate(bm.spin);
+                    ctx.strokeStyle = bm.color;
+                    ctx.lineWidth = 4;
+                    ctx.shadowColor = bm.color;
+                    ctx.shadowBlur = 16;
+                    for (let k = 0; k < 2; k++) {
+                        ctx.rotate(Math.PI);
+                        ctx.beginPath();
+                        ctx.arc(0, 0, bm.r - 3, -0.85, 0.85);
+                        ctx.stroke();
+                    }
+                    ctx.strokeStyle = '#ffffff';
+                    ctx.lineWidth = 1.6;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, bm.r - 3, -0.5, 0.5);
+                    ctx.stroke();
+                    ctx.restore();
+                }
+            }
+
+            drawOrbitalStrikes(ctx) {
+                for (const s of this.orbitalStrikes) {
+                    ctx.save();
+                    if (!s.firing) {
+                        const progress = clamp(1 - s.telegraph / s.maxTelegraph, 0, 1);
+                        const shrinkR = s.r * (1.28 - progress * 0.28);
+
+                        ctx.fillStyle = `rgba(253, 224, 71, ${(0.08 + progress * 0.14).toFixed(3)})`;
+                        ctx.beginPath();
+                        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        ctx.strokeStyle = '#fde047';
+                        ctx.lineWidth = 2.6;
+                        ctx.setLineDash([12, 8]);
+                        ctx.beginPath();
+                        ctx.arc(s.x, s.y, shrinkR, this.time * 4, this.time * 4 + Math.PI * 2);
+                        ctx.stroke();
+                        ctx.setLineDash([]);
+
+                        // Crosshair ticks
+                        ctx.strokeStyle = '#e0f2fe';
+                        ctx.lineWidth = 2;
+                        ctx.beginPath();
+                        ctx.moveTo(s.x - 16, s.y); ctx.lineTo(s.x + 16, s.y);
+                        ctx.moveTo(s.x, s.y - 16); ctx.lineTo(s.x, s.y + 16);
+                        ctx.stroke();
+                    } else {
+                        const alpha = clamp(s.fireTimer / s.maxFireTimer, 0, 1);
+                        const beamW = s.r * 1.15 * alpha;
+                        const topY = s.y - 1100;
+
+                        // Outer gold/cyan sky column
+                        const g = ctx.createLinearGradient(s.x - beamW, s.y, s.x + beamW, s.y);
+                        g.addColorStop(0, 'rgba(56, 189, 248, 0)');
+                        g.addColorStop(0.28, `rgba(253, 224, 71, ${(0.72 * alpha).toFixed(3)})`);
+                        g.addColorStop(0.5, `rgba(255, 255, 255, ${(0.95 * alpha).toFixed(3)})`);
+                        g.addColorStop(0.72, `rgba(253, 224, 71, ${(0.72 * alpha).toFixed(3)})`);
+                        g.addColorStop(1, 'rgba(56, 189, 248, 0)');
+                        ctx.fillStyle = g;
+                        ctx.fillRect(s.x - beamW, topY, beamW * 2, 1100);
+
+                        // Ground impact flare
+                        const rg = ctx.createRadialGradient(s.x, s.y, 4, s.x, s.y, s.r * 1.05);
+                        rg.addColorStop(0, `rgba(255, 255, 255, ${(0.95 * alpha).toFixed(3)})`);
+                        rg.addColorStop(0.5, `rgba(253, 224, 71, ${(0.65 * alpha).toFixed(3)})`);
+                        rg.addColorStop(1, 'rgba(56, 189, 248, 0)');
+                        ctx.fillStyle = rg;
+                        ctx.beginPath();
+                        ctx.arc(s.x, s.y, s.r * 1.05, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    ctx.restore();
+                }
+            }
+
+            drawSlashes(ctx) {
+                for (const sl of this.slashes) {
+                    if (!sl.triggered) continue;
+                    const alpha = clamp(sl.life / sl.maxLife, 0, 1);
+                    const w = sl.width * (0.25 + alpha * 0.75);
+                    ctx.save();
+                    ctx.translate(sl.x, sl.y);
+                    ctx.rotate(sl.angle);
+                    ctx.globalAlpha = alpha;
+
+                    // Outer neon katana sweep
+                    ctx.fillStyle = sl.color;
+                    ctx.shadowColor = sl.color;
+                    ctx.shadowBlur = 18;
+                    ctx.beginPath();
+                    ctx.moveTo(-sl.len / 2, 0);
+                    ctx.quadraticCurveTo(0, -w * 0.8, sl.len / 2, 0);
+                    ctx.quadraticCurveTo(0, w * 0.8, -sl.len / 2, 0);
+                    ctx.closePath();
+                    ctx.fill();
+
+                    // Razor white core
+                    ctx.fillStyle = '#ffffff';
+                    ctx.shadowBlur = 6;
+                    ctx.beginPath();
+                    ctx.moveTo(-sl.len * 0.45, 0);
+                    ctx.quadraticCurveTo(0, -w * 0.28, sl.len * 0.45, 0);
+                    ctx.quadraticCurveTo(0, w * 0.28, -sl.len * 0.45, 0);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.restore();
+                }
             }
 
             drawBossAoes(ctx) {
@@ -4941,22 +5685,22 @@
             }
 
             drawPlayer(ctx, p) {
-                // Neon ribbon trail
-                const trailObj = this.getTrail(p.trailId);
-                if (p.trail.length > 1) {
-                    for (let i = 1; i < p.trail.length; i++) {
-                        const prev = p.trail[i - 1];
-                        const cur = p.trail[i];
-                        const ratio = i / p.trail.length;
-                        const col = trailObj.colors[i % trailObj.colors.length];
+                // Player neon trail (drawn in world coordinates before translating to player)
+                if (p.trail && p.trail.length > 1) {
+                    const trailColors = this.getTrail(p.trailId).colors;
+                    for (let i = 0; i < p.trail.length - 1; i++) {
+                        const t0 = p.trail[i];
+                        const t1 = p.trail[i + 1];
+                        const ratio = (i + 1) / p.trail.length;
+                        const col = trailColors[i % trailColors.length];
                         ctx.save();
-                        ctx.globalAlpha = ratio * (p.cloakActiveTimer > 0 ? 0.25 : 0.62);
+                        ctx.globalAlpha = ratio * (p.dashTimer > 0 ? 0.65 : 0.38) * (p.cloakActiveTimer > 0 ? 0.45 : 1);
                         ctx.strokeStyle = col;
-                        ctx.lineWidth = 2 + ratio * 7;
+                        ctx.lineWidth = (p.dashTimer > 0 ? 11 : 6.5) * ratio;
                         ctx.lineCap = 'round';
                         ctx.beginPath();
-                        ctx.moveTo(prev.x, prev.y);
-                        ctx.lineTo(cur.x, cur.y);
+                        ctx.moveTo(t0.x, t0.y);
+                        ctx.lineTo(t1.x, t1.y);
                         ctx.stroke();
                         ctx.restore();
                     }
@@ -4965,16 +5709,40 @@
                 ctx.save();
                 ctx.translate(p.x, p.y);
 
-                // Fever Overdrive radiant aura
-                if (this.feverActiveTimer > 0) {
+                // Energy Shield bubble (arc scales softly with remaining shield ratio)
+                if (p.shield > 0) {
+                    const shRatio = clamp(p.shield / Math.max(1, p.maxShield), 0, 1);
+                    const cloakDim = p.cloakActiveTimer > 0 ? 0.35 : 1.0;
+                    const recharging = p.shield < p.maxShield && p.shieldDelayTimer <= 0;
                     ctx.save();
-                    ctx.strokeStyle = '#ffd60a';
-                    ctx.lineWidth = 2.8;
-                    ctx.shadowColor = '#ffd60a';
-                    ctx.shadowBlur = 18;
+                    ctx.globalAlpha = cloakDim;
+                    const sg = ctx.createRadialGradient(0, 0, p.r * 0.4, 0, 0, p.r + 12);
+                    sg.addColorStop(0, 'rgba(56, 189, 248, 0.02)');
+                    sg.addColorStop(0.75, `rgba(56, 189, 248, ${(0.05 + shRatio * 0.09).toFixed(3)})`);
+                    sg.addColorStop(1, `rgba(0, 245, 212, ${(0.12 + shRatio * 0.14).toFixed(3)})`);
+                    ctx.fillStyle = sg;
                     ctx.beginPath();
-                    ctx.arc(0, 0, p.r + 16 + Math.sin(this.time * 22) * 3, 0, Math.PI * 2);
+                    ctx.arc(0, 0, p.r + 11, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.strokeStyle = recharging ? '#7dd3fc' : '#38bdf8';
+                    ctx.lineWidth = 1.6 + shRatio * 0.9;
+                    ctx.shadowColor = '#38bdf8';
+                    ctx.shadowBlur = recharging ? 14 : 9;
+                    ctx.globalAlpha = cloakDim * (0.3 + shRatio * 0.45);
+                    ctx.beginPath();
+                    ctx.arc(0, 0, p.r + 11, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * shRatio);
                     ctx.stroke();
+
+                    if (recharging) {
+                        ctx.globalAlpha = cloakDim * 0.55;
+                        ctx.lineWidth = 1.2;
+                        ctx.setLineDash([5, 6]);
+                        ctx.beginPath();
+                        ctx.arc(0, 0, p.r + 15, this.time * 2.8, this.time * 2.8 + Math.PI * 2);
+                        ctx.stroke();
+                        ctx.setLineDash([]);
+                    }
                     ctx.restore();
                 }
 
@@ -5009,6 +5777,25 @@
 
                 ctx.save();
                 ctx.translate(e.x, e.y);
+
+                // Poison green aura ring & stack indicator
+                if (e.poisonTimer > 0 && e.poisonStacks > 0) {
+                    ctx.save();
+                    ctx.strokeStyle = 'rgba(74, 222, 128, 0.65)';
+                    ctx.lineWidth = 2;
+                    ctx.setLineDash([4, 4]);
+                    ctx.beginPath();
+                    ctx.arc(0, 0, e.r + 5, this.time * 2.2, this.time * 2.2 + Math.PI * 2);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+                    if (e.poisonStacks >= 2) {
+                        ctx.font = "800 9px 'Orbitron', sans-serif";
+                        ctx.textAlign = 'center';
+                        ctx.fillStyle = '#86efac';
+                        ctx.fillText(`x${e.poisonStacks}`, 0, -e.r - 8);
+                    }
+                    ctx.restore();
+                }
 
                 if (e.isBoss) {
                     // Counter-rotating 8-point crown & 4 turret pylons
@@ -5372,7 +6159,7 @@
 
             /* ------------------- RIVAL OVERTAKE & BANNERS ------------------- */
             updateRivalTracker(init = false) {
-                const list = this.cloud.getMergedLeaderboard(this.mode, this.spaceMode, false);
+                const list = this.cloud.getMergedLeaderboard(this.mode, this.spaceMode);
                 const myKey = this.cloud.getMyIdentityKey();
                 const rivals = list
                     .map((r, idx) => ({ ...r, trueRank: idx + 1 }))
@@ -5400,9 +6187,12 @@
                     const diff = Math.max(0, target.score - Math.floor(this.score));
                     pill.classList.remove('hidden-layer');
                     txt.textContent = `#${target.trueRank} ${target.name} (+${formatNum(diff)})`;
-                } else {
+                } else if (rivals.length > 0) {
                     pill.classList.remove('hidden-layer');
                     txt.textContent = `CROWN #1 · 압도적 선두!`;
+                } else {
+                    pill.classList.remove('hidden-layer');
+                    txt.textContent = `첫 번째 랭커 기록 도전 중!`;
                 }
             }
 
@@ -5462,6 +6252,26 @@
                 document.getElementById('hudHpBar').style.width = `${hpPct}%`;
                 document.getElementById('hudHpText').textContent = `${Math.ceil(p.hp)} / ${p.maxHp}`;
                 document.getElementById('hudHpTrack').classList.toggle('hp-low-glow', hpPct <= 30);
+
+                // Shield bar update (displays delay countdown or recharging state)
+                const shPct = clamp((p.shield / Math.max(1, p.maxShield)) * 100, 0, 100);
+                const shBar = document.getElementById('hudShieldBar');
+                const shTxt = document.getElementById('hudShieldText');
+                const shTrack = document.getElementById('hudShieldTrack');
+                if (shBar) shBar.style.width = `${shPct}%`;
+                if (shTxt) {
+                    if (p.shield < p.maxShield && p.shieldDelayTimer > 0) {
+                        shTxt.textContent = `${Math.ceil(p.shield)} / ${p.maxShield} · ${p.shieldDelayTimer.toFixed(1)}s`;
+                    } else if (p.shield < p.maxShield) {
+                        shTxt.textContent = `${Math.ceil(p.shield)} / ${p.maxShield} · 충전중`;
+                    } else {
+                        shTxt.textContent = `${Math.ceil(p.shield)} / ${p.maxShield}`;
+                    }
+                }
+                if (shTrack) {
+                    shTrack.classList.toggle('border-slate-600/60', p.shield <= 0);
+                    shTrack.classList.toggle('border-sky-400/55', p.shield > 0);
+                }
 
                 document.getElementById('hudGemLevelText').textContent = `LV.${p.level}`;
                 document.getElementById('hudXpBar').style.width = `${xpPct}%`;
@@ -5664,6 +6474,10 @@
                 this.lightnings = [];
                 this.singularities = [];
                 this.echoBombs = [];
+                this.boomerangs = [];
+                this.orbitalStrikes = [];
+                this.magmaZones = [];
+                this.slashes = [];
                 this.bossBeams = [];
                 this.bossAoes = [];
                 this.floatTexts = [];
@@ -5739,22 +6553,28 @@
                 const btnOpen = document.getElementById('btnSpaceOpen');
                 const btnBound = document.getElementById('btnSpaceBounded');
                 btnOpen.className = this.spaceMode === 'open'
-                    ? 'space-pill-active px-3.5 py-1.5 rounded-full border text-[11px] font-bold transition cursor-pointer'
-                    : 'px-3.5 py-1.5 rounded-full border border-slate-700/80 bg-slate-900/65 text-slate-300 text-[11px] font-bold hover:border-cyan-400/50 transition cursor-pointer';
+                    ? 'space-pill-active px-3.5 py-1.5 rounded-full border border-slate-700 text-[11px] font-bold transition cursor-pointer'
+                    : 'px-3.5 py-1.5 rounded-full border border-slate-700/80 bg-slate-900/65 text-slate-300 text-[11px] font-bold hover:border-emerald-400/50 transition cursor-pointer';
                 btnBound.className = this.spaceMode === 'bounded'
-                    ? 'space-pill-active-arena px-3.5 py-1.5 rounded-full border text-[11px] font-bold transition cursor-pointer'
+                    ? 'space-pill-active-arena px-3.5 py-1.5 rounded-full border border-slate-700 text-[11px] font-bold transition cursor-pointer'
                     : 'px-3.5 py-1.5 rounded-full border border-slate-700/80 bg-slate-900/65 text-slate-300 text-[11px] font-bold hover:border-pink-400/50 transition cursor-pointer';
 
-                // Top #1 previews
-                const topEnd = this.cloud.getMergedLeaderboard('endless', this.spaceMode, false)[0];
-                const topDay = this.cloud.getMergedLeaderboard('daily', this.spaceMode, false)[0];
+                // Top #1 previews (real players only)
+                const topEnd = this.cloud.getMergedLeaderboard('endless', this.spaceMode)[0];
+                const topDay = this.cloud.getMergedLeaderboard('daily', this.spaceMode)[0];
                 if (topEnd) {
                     document.getElementById('endlessTopName').textContent = topEnd.name;
                     document.getElementById('endlessTopScore').textContent = `${formatNum(topEnd.score)}점`;
+                } else {
+                    document.getElementById('endlessTopName').textContent = '기록 없음';
+                    document.getElementById('endlessTopScore').textContent = '-';
                 }
                 if (topDay) {
                     document.getElementById('dailyTopName').textContent = topDay.name;
                     document.getElementById('dailyTopScore').textContent = `${formatNum(topDay.score)}점`;
+                } else {
+                    document.getElementById('dailyTopName').textContent = '기록 없음';
+                    document.getElementById('dailyTopScore').textContent = '-';
                 }
 
                 // Cloud badge
@@ -5783,6 +6603,7 @@
                 if (feedInner) {
                     const items = [];
                     if (topEnd) items.push(`🏆 현재 Endless 1위: ${escapeHtml(topEnd.name)} (${formatNum(topEnd.score)}점)`);
+                    else items.push('🏆 아직 Endless 랭킹 기록이 없습니다. 첫 번째 1위에 도전해 보세요!');
                     items.push(`🔥 오늘의 Daily Blitz (${getTodayKeyKST()}) 동일 시드 랭킹전이 진행 중입니다!`);
                     for (const f of this.cloud.feed.slice(0, 5)) items.push(escapeHtml(f.text));
                     feedInner.innerHTML = items.map(s => `<span>${s}</span>`).join('<span class="text-cyan-400">•</span>');
@@ -5828,19 +6649,10 @@
                     ? 'py-1.5 rounded-xl border border-pink-400/70 bg-pink-500/15 text-[11px] font-bold text-pink-200 cursor-pointer'
                     : 'py-1.5 rounded-xl border border-slate-700 bg-slate-900/60 text-[11px] font-bold text-slate-400 cursor-pointer';
 
-                const fAll = document.getElementById('lbFilterAll');
-                const fReal = document.getElementById('lbFilterReal');
-                fAll.className = !this.lbRealOnly
-                    ? 'px-3 py-1 rounded-full bg-slate-200 text-slate-950 text-[10px] font-bold cursor-pointer'
-                    : 'px-3 py-1 rounded-full bg-slate-900 border border-slate-700 text-slate-300 text-[10px] font-bold cursor-pointer';
-                fReal.className = this.lbRealOnly
-                    ? 'px-3 py-1 rounded-full bg-emerald-400 text-slate-950 text-[10px] font-bold cursor-pointer'
-                    : 'px-3 py-1 rounded-full bg-slate-900 border border-slate-700 text-slate-300 text-[10px] font-bold cursor-pointer';
-
                 const realCount = this.cloud.getRealPlayerCount(this.lbTab, this.lbSpaceTab);
                 document.getElementById('lbRealCount').textContent = `실제 플레이어 ${realCount}명`;
 
-                const list = this.cloud.getMergedLeaderboard(this.lbTab, this.lbSpaceTab, this.lbRealOnly);
+                const list = this.cloud.getMergedLeaderboard(this.lbTab, this.lbSpaceTab);
                 const myKey = this.cloud.getMyIdentityKey();
                 const container = document.getElementById('lbList');
                 container.innerHTML = '';
@@ -5857,7 +6669,7 @@
                     const el = document.createElement('button');
                     el.type = 'button';
                     el.className = `w-full rounded-2xl p-3 border text-left flex items-center gap-3 transition hover:border-cyan-400/55 cursor-pointer ${
-                        isMe ? 'bg-cyan-950/55 border-cyan-400/65' : 'bg-slate-900/72 border-slate-800'
+                        isMe ? 'bg-cyan-950/55 border-cyan-400/65' : 'bg-slate-900/75 border-slate-800'
                     }`;
                     el.innerHTML = `
                         <div class="w-9 text-center font-display font-black text-sm ${i < 3 ? 'text-amber-300' : 'text-slate-400'} shrink-0">${medal}</div>
@@ -6000,6 +6812,7 @@
                         <p class="text-[11px] text-slate-400 leading-relaxed mb-2">${s.desc}</p>
                         <div class="flex flex-wrap gap-1.5 text-[10px] font-display text-slate-300 mb-3">
                             <span class="px-1.5 py-0.5 rounded bg-slate-800">HP ${s.stats.hp}</span>
+                            <span class="px-1.5 py-0.5 rounded bg-slate-800 text-sky-300">SH ${s.stats.shield}</span>
                             <span class="px-1.5 py-0.5 rounded bg-slate-800">DMG ${Math.round(s.stats.dmgMult * 100)}%</span>
                             <span class="px-1.5 py-0.5 rounded bg-slate-800">SPD ${s.stats.speed}</span>
                             <span class="px-1.5 py-0.5 rounded bg-slate-800">DASH ${s.stats.maxDash}</span>
@@ -6248,50 +7061,52 @@
                 // Mobile Virtual Joystick (Pointer Events + capture)
                 const joyBase = document.getElementById('joyBase');
                 const joyKnob = document.getElementById('joyKnob');
-                const maxR = 36;
-                const updateJoy = (clientX, clientY) => {
-                    const rect = joyBase.getBoundingClientRect();
-                    const cx = rect.left + rect.width / 2;
-                    const cy = rect.top + rect.height / 2;
-                    let dx = clientX - cx;
-                    let dy = clientY - cy;
-                    const d = Math.hypot(dx, dy);
-                    if (d > maxR) { dx = (dx / d) * maxR; dy = (dy / d) * maxR; }
-                    this.joy.dx = dx / maxR;
-                    this.joy.dy = dy / maxR;
-                    joyKnob.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`;
-                };
+                if (joyBase && joyKnob) {
+                    const maxR = 36;
+                    const updateJoy = (clientX, clientY) => {
+                        const rect = joyBase.getBoundingClientRect();
+                        const cx = rect.left + rect.width / 2;
+                        const cy = rect.top + rect.height / 2;
+                        let dx = clientX - cx;
+                        let dy = clientY - cy;
+                        const d = Math.hypot(dx, dy);
+                        if (d > maxR) { dx = (dx / d) * maxR; dy = (dy / d) * maxR; }
+                        this.joy.dx = dx / maxR;
+                        this.joy.dy = dy / maxR;
+                        joyKnob.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`;
+                    };
 
-                joyBase.addEventListener('pointerdown', (e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    sound.unlock();
-                    this.joy.active = true;
-                    this.joy.pointerId = e.pointerId;
-                    this.pointer.mouseFollow = false;
-                    try { joyBase.setPointerCapture(e.pointerId); } catch {}
-                    updateJoy(e.clientX, e.clientY);
-                });
+                    joyBase.addEventListener('pointerdown', (e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        sound.unlock();
+                        this.joy.active = true;
+                        this.joy.pointerId = e.pointerId;
+                        this.pointer.mouseFollow = false;
+                        try { joyBase.setPointerCapture(e.pointerId); } catch {}
+                        updateJoy(e.clientX, e.clientY);
+                    });
 
-                joyBase.addEventListener('pointermove', (e) => {
-                    if (!this.joy.active || e.pointerId !== this.joy.pointerId) return;
-                    e.preventDefault();
-                    updateJoy(e.clientX, e.clientY);
-                });
+                    joyBase.addEventListener('pointermove', (e) => {
+                        if (!this.joy.active || e.pointerId !== this.joy.pointerId) return;
+                        e.preventDefault();
+                        updateJoy(e.clientX, e.clientY);
+                    });
 
-                const endJoy = (e) => {
-                    if (e.pointerId !== this.joy.pointerId) return;
-                    this.joy.active = false;
-                    this.joy.pointerId = null;
-                    this.joy.dx = 0;
-                    this.joy.dy = 0;
-                    joyKnob.style.transform = 'translate(-50%, -50%)';
-                };
-                joyBase.addEventListener('pointerup', endJoy);
-                joyBase.addEventListener('pointercancel', endJoy);
+                    const endJoy = (e) => {
+                        if (e.pointerId !== this.joy.pointerId) return;
+                        this.joy.active = false;
+                        this.joy.pointerId = null;
+                        this.joy.dx = 0;
+                        this.joy.dy = 0;
+                        joyKnob.style.transform = 'translate(-50%, -50%)';
+                    };
+                    joyBase.addEventListener('pointerup', endJoy);
+                    joyBase.addEventListener('pointercancel', endJoy);
+                }
 
                 // Mobile dash button
-                document.getElementById('btnDashMobile').addEventListener('pointerdown', (e) => {
+                document.getElementById('btnDashMobile')?.addEventListener('pointerdown', (e) => {
                     e.preventDefault();
                     e.stopPropagation();
                     sound.unlock();
@@ -6311,8 +7126,6 @@
                 document.getElementById('lbTabDaily').addEventListener('click', () => { this.lbTab = 'daily'; this.renderLeaderboard(); });
                 document.getElementById('lbSpaceOpen').addEventListener('click', () => { this.lbSpaceTab = 'open'; this.renderLeaderboard(); });
                 document.getElementById('lbSpaceBounded').addEventListener('click', () => { this.lbSpaceTab = 'bounded'; this.renderLeaderboard(); });
-                document.getElementById('lbFilterAll').addEventListener('click', () => { this.lbRealOnly = false; this.renderLeaderboard(); });
-                document.getElementById('lbFilterReal').addEventListener('click', () => { this.lbRealOnly = true; this.renderLeaderboard(); });
                 document.getElementById('btnCloseInspect').addEventListener('click', () => document.getElementById('modalBuildInspect').classList.add('hidden-layer'));
 
                 document.getElementById('btnOpenHangar').addEventListener('click', () => this.openHangar());
